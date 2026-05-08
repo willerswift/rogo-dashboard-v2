@@ -1,27 +1,26 @@
 export const NAV_ITEMS = [
   {
-    title: "Organizations",
-    href: "/organizations",
-    permission: "organization:view",
-  },
-  {
-    title: "Projects",
-    href: "/projects",
+    title: "Overview",
+    href: "/overview",
     permission: "projectMgmt:view",
+    icon: "Overview",
   },
   {
-    title: "Products",
-    href: "/products",
-    permission: "productDev:view",
-  },
-  {
-    title: "Users",
+    title: "Users & Permissions",
     href: "/users",
     permission: "authorization:view",
+    icon: "Users",
   },
   {
-    title: "Permissions",
-    href: "/permissions",
+    title: "Account",
+    href: "/account",
     permission: "authorization:view",
+    icon: "Account",
+  },
+  {
+    title: "Settings",
+    href: "/settings",
+    permission: "projectMgmt:*",
+    icon: "Settings",
   },
 ] as const;

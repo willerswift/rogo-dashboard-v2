@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
+import Image from "next/image";
 
 import { LoginForm } from "@/features/auth/login-form";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/lib/components/ui/card";
 import { getSessionCookie } from "@/lib/server/session";
 import { getFirstAccessibleHref } from "@/lib/utils/permissions";
 
@@ -14,40 +14,63 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="grid w-full max-w-5xl gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-      <div className="hidden rounded-[2rem] border border-border/80 bg-surface p-8 shadow-panel lg:flex lg:flex-col lg:justify-between">
-        <div className="space-y-4">
-          <p className="text-sm font-medium text-accent">Rogo partner platform</p>
-          <h1 className="max-w-md text-4xl font-semibold tracking-tight text-foreground">
-            Operational clarity for every partner workspace.
-          </h1>
-          <p className="max-w-lg text-base leading-7 text-muted-foreground">
-            A clean reference dashboard shell for managing organizations, projects, products, users, and permissions with the existing cookie-backed session model.
-          </p>
-        </div>
+    <div className="flex min-h-screen w-full flex-col lg:flex-row bg-white">
+      {/* Left side: Background and Branding */}
+      <div className="relative hidden w-full lg:flex lg:w-[40%] xl:w-[33%] overflow-hidden bg-[#0F172A]">
+        <Image
+          src="/BackgroundLogin.png"
+          alt="Login background"
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Lighter, more vibrant blue overlay to bring out the glowing lines */}
+        <div className="absolute inset-0 bg-blue-900/10" />
+        
+        <div className="relative z-10 flex h-full w-full flex-col justify-between p-14 text-white">
+          <div className="space-y-16">
+            <div className="flex items-center">
+              <Image
+                src="/LogoRogo.svg"
+                alt="Rogo Logo"
+                width={130}
+                height={36}
+                className="h-auto w-auto"
+              />
+            </div>
+            
+            <div className="max-w-md space-y-7">
+              <h1 className="text-[40px] font-bold leading-[1.1] tracking-tight text-white">
+                Manage your partner ecosystem with precision.
+              </h1>
+              <p className="text-[17px] text-[#8E92B2] leading-relaxed font-normal">
+                A high-performance command center for unified data, streamlined permissions, and scalable growth.
+              </p>
+            </div>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="bg-surface-subtle/70 shadow-none">
-            <CardHeader className="px-5 pb-2 pt-5">
-              <CardTitle className="text-base">Permission-aware navigation</CardTitle>
-            </CardHeader>
-            <CardContent className="px-5 pb-5 text-sm leading-6 text-muted-foreground">
-              Sidebar sections automatically reflect the action strings already present in the partner session.
-            </CardContent>
-          </Card>
-          <Card className="bg-surface-subtle/70 shadow-none">
-            <CardHeader className="px-5 pb-2 pt-5">
-              <CardTitle className="text-base">API-ready shells</CardTitle>
-            </CardHeader>
-            <CardContent className="px-5 pb-5 text-sm leading-6 text-muted-foreground">
-              Route wrappers and table scaffolding are in place so feature logic can land without layout churn.
-            </CardContent>
-          </Card>
+          <div className="flex items-center gap-4 text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase">
+            <span>© 2024 ROGO PLATFORM</span>
+            <div className="flex gap-4 ml-auto items-center">
+              <Image src="/icon1.svg" alt="Icon 1" width={16} height={16} className="opacity-60" />
+              <Image src="/icon2.svg" alt="Icon 2" width={18} height={18} className="opacity-60" />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-center">
-        <LoginForm />
+      {/* Right side: Login Form */}
+      <div className="flex flex-1 items-center justify-center bg-white p-6 sm:p-12 lg:p-24">
+        <div className="w-full max-w-[420px] space-y-12">
+          <div className="space-y-3">
+            <h2 className="text-[36px] font-bold tracking-tight text-[#111827]">Login</h2>
+            <p className="text-[15px] text-zinc-500 font-medium">
+              Enter your credentials to access your dashboard.
+            </p>
+          </div>
+          
+          <LoginForm />
+        </div>
       </div>
     </div>
   );
